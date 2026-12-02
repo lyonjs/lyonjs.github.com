@@ -30,6 +30,12 @@ export const dataOverride: { [key: string]: Partial<Event> } = {
             socialLink: 'https://twitter.com/xgorse',
           },
         ],
+        videoLink: 'https://www.youtube.com/embed/OTwYlr-KsLw',
+      },
+      {
+        title: "L'évolution du cycle de développement d'un produit avec l'IA",
+        speakers: [{ name: 'Damien Pacaud' }, { name: 'Lucas Geoffroy' }],
+        videoLink: 'https://www.youtube.com/embed/ORU7VovpYxY',
       },
     ],
   },
