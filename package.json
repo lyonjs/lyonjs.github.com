@@ -10,7 +10,8 @@
     "fmt": "oxfmt --write .",
     "fmt:check": "oxfmt --check .",
     "prepare": "husky",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "meetup:snapshot": "node scripts/update-meetup-snapshot.mjs"
   },
   "dependencies": {
     "@next/mdx": "16.5.0",
