@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@next/mdx':
-        specifier: 16.4.6
-        version: 16.4.6
+        specifier: 16.5.0
+        version: 16.5.0
       classnames:
         specifier: 2.5.1
         version: 2.5.1
@@ -437,8 +437,8 @@ packages:
   '@next/env@16.5.0':
     resolution: {integrity: sha512-OjJ76ZNpTqioAHu8DI2MEx5J0hmHwaRHq/rN7KHb0HkjNiryFwvcQ+6hg3WrrFaIBrA7CyyeYm0Sbsy2FQw5uA==}
 
-  '@next/mdx@16.4.6':
-    resolution: {integrity: sha512-WELJwv8gAoBZMYN2z3tUh9984srudBaW3H2uha78aE4JB6NmDkasbH1MredTRb3xSIzNL4tuvEODUR/F+8wdCQ==}
+  '@next/mdx@16.5.0':
+    resolution: {integrity: sha512-YkkVOnfPU8Lzo1372U9k/Ctm/OLeQh4d9gHv9JT4QfnMefghiiXwcTjljv7jDBG9dVefVvbWoSN58ye4NJlotw==}
     peerDependencies:
       '@mdx-js/loader': '>=0.15.0'
       '@mdx-js/react': '>=0.15.0'
@@ -1568,7 +1568,7 @@ snapshots:
 
   '@next/env@16.5.0': {}
 
-  '@next/mdx@16.4.6':
+  '@next/mdx@16.5.0':
     dependencies:
       source-map: 0.7.6
 
