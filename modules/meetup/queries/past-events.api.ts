@@ -2,6 +2,7 @@ import { cache } from 'react';
 import { Event } from '../../event/types';
 import { gql } from 'graphql-request';
 import { client, Edges, LYONJS_MEETUP_ID } from '../api';
+import { pastEventsFromSnapshot } from '../snapshot';
 
 type ResponseType = {
   group: {
@@ -40,8 +41,10 @@ const query = gql`
 `;
 
 export const fetchPastEvents = cache(async (): Promise<Array<Event>> => {
-  const meetupEventsResponse = await client.request<ResponseType>(query, { id: LYONJS_MEETUP_ID });
-  const pastEvents = meetupEventsResponse?.group?.events?.edges.map((it) => it.node).toReversed() || [];
-
-  return pastEvents;
+  try {
+    const meetupEventsResponse = await client.request<ResponseType>(query, { id: LYONJS_MEETUP_ID });
+    return meetupEventsResponse?.group?.events?.edges.map((it) => it.node).toReversed() || [];
+  } catch (error) {
+    return pastEventsFromSnapshot(error);
+  }
 });
