@@ -1,36 +1,4 @@
-import { gql } from 'graphql-request';
-import { client, type Edges, LYONJS_MEETUP_ID } from '../api';
-import type { Event } from '../../event/types';
-
-const query = gql`
-  query meetupEvents($id: ID!) {
-    group(id: $id) {
-      events(first: 1000, status: PAST, sort: DESC) {
-        edges {
-          node {
-            id
-            title
-            description
-            eventUrl
-            dateTime
-            featuredEventPhoto {
-              highResUrl
-            }
-            venues {
-              name
-              address
-              postalCode
-              country
-            }
-            rsvps {
-              yesCount
-            }
-          }
-        }
-      }
-    }
-  }
-`;
+import { fetchPastEvents } from './past-events.api';
 
 const getAge = (): number => {
   const today = new Date();
@@ -43,24 +11,14 @@ const getAge = (): number => {
   return age;
 };
 
-type Response = {
-  group: {
-    events: Edges<Event>;
-  };
-};
-
 type Numbers = {
   value: number;
   text: string;
 };
 export const fetchNumbers = async (): Promise<Numbers[]> => {
-  const response = await client.request<Response>(query, { id: LYONJS_MEETUP_ID });
-  const pastEvents = response.group.events;
-  const numberOfEvents = pastEvents.edges.length + 27;
-  const goingToEventCount = pastEvents.edges.reduce((acc, { node }) => {
-    acc += node.rsvps.yesCount;
-    return acc;
-  }, 0);
+  const pastEvents = await fetchPastEvents();
+  const numberOfEvents = pastEvents.length + 27;
+  const goingToEventCount = pastEvents.reduce((acc, event) => acc + event.rsvps.yesCount, 0);
 
   return [
     {
