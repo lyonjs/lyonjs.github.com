@@ -2,6 +2,7 @@ import { gql } from 'graphql-request';
 import type { Event } from '../../event/types';
 import type { Edges } from '../api';
 import { client, LYONJS_MEETUP_ID } from '../api';
+import { warnNoUpcomingEvents } from '../snapshot';
 
 type NextEventsQueryResponse = {
   group: {
@@ -41,6 +42,10 @@ const queryForNextEvents = gql`
 `;
 
 export const fetchNextEvent = async (): Promise<Event[]> => {
-  const response = await client.request<NextEventsQueryResponse>(queryForNextEvents, { id: LYONJS_MEETUP_ID });
-  return response?.group?.events?.edges?.map((it) => it.node) || null;
+  try {
+    const response = await client.request<NextEventsQueryResponse>(queryForNextEvents, { id: LYONJS_MEETUP_ID });
+    return response?.group?.events?.edges?.map((it) => it.node) || [];
+  } catch (error) {
+    return warnNoUpcomingEvents(error);
+  }
 };

@@ -29,6 +29,8 @@ Pre-commit hook runs `oxfmt --write .` automatically via Husky.
 
 Event data comes from the **Meetup.com GraphQL API** (`modules/meetup/api.ts`, group ID `18305583`). GraphQL queries live in `modules/meetup/queries/`. Event data is then enhanced with `data/data-override.ts`, which maps Meetup event URLs to additional metadata: sponsors, talk details, speaker info, and video links.
 
+The Meetup API answers 403 to CI and Vercel builds since late November 2026. When a request fails, past events fall back to `data/meetup-snapshot.json` (refresh it with `pnpm meetup:snapshot` from a machine where the API answers) and upcoming events fall back to none. The build fails if the API is down and the snapshot is empty, so production never ships without past events.
+
 ### Key Directories
 
 - **`app/`** - Next.js App Router pages and layouts. Uses async server components by default; client components marked with `'use client'`.
