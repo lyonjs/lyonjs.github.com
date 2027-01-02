@@ -29,8 +29,7 @@ export const Number = ({ value, text }: { value: number; text: string }) => {
     if (isInView && counterRef.current) {
       counter(counterRef.current, Math.floor(value * 0.6), value);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- animation should only run on mount
-  }, [isInView]);
+  }, [isInView, value]);
 
   return (
     <motion.li

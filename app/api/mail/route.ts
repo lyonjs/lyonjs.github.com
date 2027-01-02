@@ -8,7 +8,7 @@ export async function GET(request: NextRequest) {
   const talkTitle = searchParams.get('talkTitle') ?? undefined;
   const contactName = searchParams.get('contactName') ?? undefined;
 
-  const template = templateName ? mailTemplates[templateName] : undefined;
+  const template = templateName && Object.hasOwn(mailTemplates, templateName) ? mailTemplates[templateName] : undefined;
 
   if (!template) {
     return NextResponse.json({ error: `${templateName} not found` }, { status: 404 });
